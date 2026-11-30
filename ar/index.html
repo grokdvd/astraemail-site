@@ -228,6 +228,23 @@
   .dlm-x { background: transparent; border: 1px solid var(--border); color: var(--text2); border-radius: 999px; padding: 10px 18px; font: inherit; font-size: 14px; cursor: pointer; }
   .dlm-x:hover { color: var(--text); border-color: var(--blue-soft); }
   .dlm-hint { margin-top: 16px; color: var(--muted); font-size: 12.5px; }
+
+  /* install guide */
+  .guide { margin: 22px 0 6px; padding: 16px; max-width: 540px; border: 1px solid var(--border); border-radius: 16px; background: rgba(18,29,61,.55); }
+  .guide h3 { margin: 0 0 12px; font-size: 16px; }
+  .guide ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .guide li { display: flex; gap: 12px; align-items: flex-start; }
+  .gn { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; background: linear-gradient(135deg, #7c3aed, #1fa8ff); color: #fff; }
+  .gt { flex: 1; min-width: 0; font-size: 14px; color: var(--text2); line-height: 1.5; }
+  .gt b { color: var(--text); }
+  .gv { margin-top: 8px; border: 1px solid var(--border); border-radius: 12px; background: #0b132b; padding: 10px 12px; font-size: 13px; color: var(--text); }
+  .gv .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .gv small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .tg { flex: none; width: 40px; height: 22px; border-radius: 999px; background: #2f7bff; position: relative; }
+  .tg::after { content: ""; position: absolute; top: 3px; inset-inline-end: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+  .gbtn { display: inline-block; padding: 6px 12px; border-radius: 8px; border: 1px solid #5393FF; color: #8fb6ff; font-weight: 650; font-size: 13px; }
+  .gbtn.dim { border-color: var(--border); color: var(--muted); }
+  .gok { margin: 12px 0 0; font-size: 13.5px; color: var(--text2); }
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -271,6 +288,16 @@
         
         <span class="ar">AstraEmail تطبيق أندرويد لإرسال حملات الإيميل من دومين شركتك أو Gmail، مع تتبع الفتح والضغط على الروابط وإشعارات فورية على موبايلك.</span>
       </p>
+      <div class="guide" id="install-guide">
+        <h3><span class="ar">بتنزّل من برا Google Play؟ خطوتين بسيطين</span></h3>
+        <ol>
+          <li><span class="gn">1</span><div class="gt"><b>اسمح بالتثبيت من المتصفح.</b> بعد التحميل ممكن الموبايل يقولك إنه مش بيسمح بتثبيت تطبيقات من المصدر ده. دوس <b>الإعدادات</b> وشغّل <b>السماح من هذا المصدر</b>.
+            <div class="gv" aria-hidden="true"><div class="row"><div>تثبيت التطبيقات غير المعروفة<small>السماح من هذا المصدر</small></div><span class="tg"></span></div></div></div></li>
+          <li><span class="gn">2</span><div class="gt"><b>لو ظهر تحذير، دوس "التثبيت على أي حال".</b> ممكن Google Play Protect يعرض تحذير لتطبيق ماشافوش قبل كده. دوس <b>مزيد من التفاصيل</b> وبعدين <b>التثبيت على أي حال</b> (Install anyway).
+            <div class="gv" aria-hidden="true"><div class="row"><div>تم الحظر بواسطة Play Protect<small>هذا التطبيق ليس من Google Play</small></div></div><div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><span class="gbtn dim">حسنًا</span><span class="gbtn">التثبيت على أي حال</span></div></div></div></li>
+        </ol>
+        <p class="gok"><span class="ar">التحذير ده عادي لأي تطبيق بيتثبّت من برا Google Play. الشاشات بتختلف شوية من موبايل لموبايل.</span></p>
+      </div>
       <div class="cta">
         <a class="btn btn-primary dl" href="https://api.astraemail.com/download"><svg><use href="#i-android"/></svg><span class="ar">تحميل للأندرويد</span></a>
         <a class="btn btn-ghost" href="#features"><span class="ar">شوف المميزات</span></a>
@@ -479,3 +506,4 @@
 </script>
 </body>
 </html>
+
