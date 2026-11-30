@@ -228,6 +228,23 @@
   .dlm-x { background: transparent; border: 1px solid var(--border); color: var(--text2); border-radius: 999px; padding: 10px 18px; font: inherit; font-size: 14px; cursor: pointer; }
   .dlm-x:hover { color: var(--text); border-color: var(--blue-soft); }
   .dlm-hint { margin-top: 16px; color: var(--muted); font-size: 12.5px; }
+
+  /* install guide */
+  .guide { margin: 22px 0 6px; padding: 16px; max-width: 540px; border: 1px solid var(--border); border-radius: 16px; background: rgba(18,29,61,.55); }
+  .guide h3 { margin: 0 0 12px; font-size: 16px; }
+  .guide ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .guide li { display: flex; gap: 12px; align-items: flex-start; }
+  .gn { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; background: linear-gradient(135deg, #7c3aed, #1fa8ff); color: #fff; }
+  .gt { flex: 1; min-width: 0; font-size: 14px; color: var(--text2); line-height: 1.5; }
+  .gt b { color: var(--text); }
+  .gv { margin-top: 8px; border: 1px solid var(--border); border-radius: 12px; background: #0b132b; padding: 10px 12px; font-size: 13px; color: var(--text); }
+  .gv .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .gv small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .tg { flex: none; width: 40px; height: 22px; border-radius: 999px; background: #2f7bff; position: relative; }
+  .tg::after { content: ""; position: absolute; top: 3px; inset-inline-end: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+  .gbtn { display: inline-block; padding: 6px 12px; border-radius: 8px; border: 1px solid #5393FF; color: #8fb6ff; font-weight: 650; font-size: 13px; }
+  .gbtn.dim { border-color: var(--border); color: var(--muted); }
+  .gok { margin: 12px 0 0; font-size: 13.5px; color: var(--text2); }
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -271,6 +288,16 @@
         <span class="en">AstraEmail is an Android app for sending email campaigns from your business domain or Gmail, with open and click tracking and instant alerts on your phone.</span>
         
       </p>
+      <div class="guide" id="install-guide">
+        <h3><span class="en">Installing from outside Google Play? Two quick steps</span></h3>
+        <ol>
+          <li><span class="gn">1</span><div class="gt"><b>Allow installs from this browser.</b> After the download, your phone may say it can't install apps from this source. Tap <b>Settings</b> and switch on <b>Allow from this source</b>.
+            <div class="gv" aria-hidden="true"><div class="row"><div>Install unknown apps<small>Allow from this source</small></div><span class="tg"></span></div></div></div></li>
+          <li><span class="gn">2</span><div class="gt"><b>If a warning appears, tap "Install anyway".</b> Google Play Protect may show a warning for apps it hasn't seen. Tap <b>More details</b>, then <b>Install anyway</b>.
+            <div class="gv" aria-hidden="true"><div class="row"><div>Blocked by Play Protect<small>This app isn't from Google Play</small></div></div><div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><span class="gbtn dim">OK</span><span class="gbtn">Install anyway</span></div></div></div></li>
+        </ol>
+        <p class="gok"><span class="en">This warning is normal for any app installed outside Google Play. Screens vary a little between phones.</span></p>
+      </div>
       <div class="cta">
         <a class="btn btn-primary dl" href="https://api.astraemail.com/download"><svg><use href="#i-android"/></svg><span class="en">Download for Android</span></a>
         <a class="btn btn-ghost" href="#features"><span class="en">See features</span></a>
@@ -479,3 +506,4 @@
 </script>
 </body>
 </html>
+
