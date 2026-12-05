@@ -19,6 +19,10 @@
     {
       "source": "/admin-api/downloads",
       "destination": "https://api.astraemail.com/v1/admin/downloads"
+    },
+    {
+      "source": "/admin-api/overview",
+      "destination": "https://api.astraemail.com/v1/admin/overview"
     }
   ]
 }
