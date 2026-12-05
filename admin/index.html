@@ -7,77 +7,150 @@
 <title>AstraEmail admin</title>
 <style>
 body{margin:0;font-family:system-ui,sans-serif;background:#0b1020;color:#e8ecf8;min-height:100vh;display:flex;justify-content:center}
-main{width:100%;max-width:520px;padding:32px 20px}
+main{width:100%;max-width:980px;padding:32px 20px}
 h1{font-size:22px;margin:0 0 20px}
-.card{background:#141b34;border:1px solid #26305a;border-radius:14px;padding:20px;margin-bottom:16px}
-.big{font-size:48px;font-weight:700;line-height:1}
+.card{background:#141b34;border:1px solid #26305a;border-radius:14px;padding:20px;margin-bottom:16px;overflow-x:auto}
+.big{font-size:40px;font-weight:700;line-height:1}
 .muted{color:#93a0c8;font-size:14px}
 button{background:#4f6bff;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-size:16px;cursor:pointer}
 button.alt{background:#26305a}
-table{width:100%;border-collapse:collapse;margin-top:8px}
-td,th{text-align:left;padding:8px 4px;border-bottom:1px solid #26305a}
-td:last-child,th:last-child{text-align:right}
+button.tab{padding:8px 14px;font-size:14px}
+button.tab.on{background:#4f6bff}
+input{width:100%;box-sizing:border-box;margin:6px 0;padding:12px;border-radius:10px;border:1px solid #26305a;background:#0b1020;color:#e8ecf8;font-size:16px}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+td,th{text-align:left;padding:8px 6px;border-bottom:1px solid #26305a;white-space:nowrap}
 .err{color:#ff9aa8}
+.ok{color:#7be0a4}
+.bad{color:#ff9aa8}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
-<h1>AstraEmail downloads</h1>
-<div class="card" id="signin">
-  <p class="muted">Sign in with the admin Google account to see the APK download count.</p>
-  <button id="btnIn">Sign in with Google</button>
+<h1>AstraEmail admin</h1>
+<div class="card" id="signin" style="max-width:420px">
+  <p class="muted">Sign in with the admin account.</p>
+  <form id="emailForm">
+    <input id="email" type="email" placeholder="Email" autocomplete="username" required />
+    <input id="password" type="password" placeholder="Password" autocomplete="current-password" required />
+    <div class="row"><button type="submit">Sign in</button><button type="button" class="alt" id="btnIn">Sign in with Google</button></div>
+  </form>
   <p class="err" id="err"></p>
 </div>
 <div id="stats" hidden>
-  <div class="card"><div class="muted">Total APK downloads</div><div class="big" id="total">-</div></div>
-  <div class="card"><div class="muted">Last <span id="days">30</span> days</div><table><thead><tr><th>Day</th><th>Downloads</th></tr></thead><tbody id="rows"></tbody></table></div>
-  <div class="card"><div class="muted">Downloads by country</div><table><thead><tr><th>Country</th><th>Downloads</th></tr></thead><tbody id="dlCountry"></tbody></table></div>
-  <div class="card"><div class="muted">Apps opened (installs that opened the app, version 1.1 and later)</div><div class="big" id="opened">-</div>
-    <table><thead><tr><th>Country</th><th>Opened</th></tr></thead><tbody id="opCountry"></tbody></table>
-    <table><thead><tr><th>First opened on</th><th>Installs</th></tr></thead><tbody id="opDay"></tbody></table></div>
+  <div class="row" style="margin:0 0 16px">
+    <button class="tab on" data-tab="overview">Overview</button>
+    <button class="tab alt" data-tab="accounts">Accounts</button>
+    <button class="tab alt" data-tab="campaigns">Campaigns</button>
+    <button class="tab alt" data-tab="scheduled">Scheduled</button>
+    <button class="tab alt" data-tab="devices">Devices</button>
+    <button class="tab alt" data-tab="downloads">Downloads</button>
+  </div>
+  <p class="err" id="ovErr"></p>
+
+  <section id="tab-overview">
+    <div class="grid" id="totals"></div>
+    <p class="muted" id="generated"></p>
+  </section>
+  <section id="tab-accounts" hidden><div class="card"><div class="muted">Sending accounts (no tokens or passwords are ever shown)</div><table><thead><tr><th>Email</th><th>Type</th><th>Status</th><th>Sent today</th><th>Last used</th><th>Last error</th><th>Owner</th></tr></thead><tbody id="rowsAccounts"></tbody></table></div></section>
+  <section id="tab-campaigns" hidden><div class="card"><div class="muted">Campaigns, newest first</div><table><thead><tr><th>Name</th><th>Status</th><th>Recipients</th><th>Sent</th><th>Failed</th><th>Opens</th><th>Clicks</th><th>Started</th><th>Last error</th><th>Owner</th></tr></thead><tbody id="rowsCampaigns"></tbody></table></div></section>
+  <section id="tab-scheduled" hidden><div class="card"><div class="muted">Scheduled emails (recipient domain only; no subject or body)</div><table><thead><tr><th>Send at</th><th>Status</th><th>To</th><th>Tries</th><th>Sent at</th><th>Last error</th><th>Owner</th></tr></thead><tbody id="rowsScheduled"></tbody></table></div></section>
+  <section id="tab-devices" hidden><div class="card"><div class="muted">Registered phones (push)</div><table><thead><tr><th>Device</th><th>Platform</th><th>Status</th><th>Registered</th><th>Last push</th><th>Last error</th><th>Owner</th></tr></thead><tbody id="rowsDevices"></tbody></table></div></section>
+
+  <section id="tab-downloads" hidden>
+    <div class="card"><div class="muted">Total APK downloads</div><div class="big" id="total">-</div></div>
+    <div class="card"><div class="muted">Last <span id="days">30</span> days</div><table><thead><tr><th>Day</th><th>Downloads</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="card"><div class="muted">Downloads by country</div><table><thead><tr><th>Country</th><th>Downloads</th></tr></thead><tbody id="dlCountry"></tbody></table></div>
+    <div class="card"><div class="muted">Apps opened (installs that opened the app, version 1.1 and later)</div><div class="big" id="opened">-</div>
+      <table><thead><tr><th>Country</th><th>Opened</th></tr></thead><tbody id="opCountry"></tbody></table>
+      <table><thead><tr><th>First opened on</th><th>Installs</th></tr></thead><tbody id="opDay"></tbody></table></div>
+  </section>
+
   <p class="muted" id="who"></p>
   <div class="row"><button id="btnRef" class="alt">Refresh</button><button id="btnOut" class="alt">Sign out</button></div>
 </div>
 </main>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 const app = initializeApp({ apiKey: "AIzaSyCclyRMMyCXCR3kqsJBeD1FvtYy5hC-S08", authDomain: "gen-lang-client-0364506252.firebaseapp.com", projectId: "gen-lang-client-0364506252" });
 const auth = getAuth(app);
 const $ = (id) => document.getElementById(id);
+const TABS = ["overview", "accounts", "campaigns", "scheduled", "devices", "downloads"];
 function show(signedIn) { $("signin").hidden = signedIn; $("stats").hidden = !signedIn; }
-function fill(id, list, a, b) {
-  const body = $(id); body.innerHTML = "";
-  if (!list.length) { body.innerHTML = '<tr><td colspan="2" class="muted">None yet</td></tr>'; return; }
-  for (const d of list) { const tr = document.createElement("tr"); const x = document.createElement("td"); x.textContent = d[a]; const y = document.createElement("td"); y.textContent = d[b]; tr.append(x, y); body.append(tr); }
+function cell(tr, text, cls) { const td = document.createElement("td"); td.textContent = text == null || text === "" ? "-" : String(text); if (cls) td.className = cls; tr.append(td); }
+function tbody(id, rows, cols, empty) {
+  const body = $(id); body.replaceChildren();
+  if (!rows.length) { const tr = document.createElement("tr"); const td = document.createElement("td"); td.colSpan = cols; td.className = "muted"; td.textContent = empty; tr.append(td); body.append(tr); return; }
+  for (const r of rows) { const tr = document.createElement("tr"); for (const c of r) cell(tr, c[0], c[1]); body.append(tr); }
+}
+function fill(id, list, a, b) { tbody(id, list.map((d) => [[d[a]], [d[b]]]), 2, "None yet"); }
+const when = (iso) => (iso ? String(iso).replace("T", " ").slice(0, 16) : null);
+const whenMs = (ms) => (ms ? new Date(ms).toLocaleString() : null);
+const stClass = (s) => (["active", "completed", "SENT", "SCHEDULED", "sent"].includes(s) ? "ok" : ["FAILED", "failed", "revoked", "error", "invalid"].includes(s) ? "bad" : "");
+function tile(label, value, cls) { const d = document.createElement("div"); d.className = "card"; const m = document.createElement("div"); m.className = "muted"; m.textContent = label; const b = document.createElement("div"); b.className = "big " + (cls || ""); b.textContent = value; d.append(m, b); $("totals").append(d); }
+const sumOf = (o) => Object.values(o || {}).reduce((a, b) => a + b, 0);
+
+async function api(user, path) {
+  const token = await user.getIdToken(true);
+  const r = await fetch(path, { headers: { Authorization: "Bearer " + token }, cache: "no-store" });
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 403) throw new Error("This account is not allowed (admin only, and the email must be verified).");
+  if (!r.ok || !j.success) throw new Error(j.error || "Request failed (" + r.status + ")");
+  return j;
+}
+function renderOverview(j) {
+  $("totals").replaceChildren();
+  const t = j.totals, s = t.scheduled || {}, d = t.devices || {};
+  tile("Users", t.users); tile("Sending accounts", t.accounts); tile("Campaigns", t.campaigns);
+  tile("Scheduled waiting", s.SCHEDULED || 0); tile("Scheduled sent", s.SENT || 0);
+  tile("Scheduled failed", s.FAILED || 0, (s.FAILED || 0) ? "bad" : "");
+  tile("Overdue (not sent 3+ min after time)", t.scheduledOverdue, t.scheduledOverdue ? "bad" : "ok");
+  tile("Phones registered", sumOf(d)); 
+  const errs = Object.entries(j.errors || {});
+  $("ovErr").textContent = errs.length ? "Some data could not be read: " + errs.map(([k, v]) => k + " (" + v + ")").join("; ") : "";
+  $("generated").textContent = "Updated " + when(j.generatedAt) + " UTC";
+  tbody("rowsAccounts", j.accounts.map((a) => [[a.email], [a.provider], [a.status, stClass(a.status)], [a.sentToday + (a.dailyLimit ? " / " + a.dailyLimit : "")], [when(a.lastUsedAt)], [a.lastError, a.lastError ? "bad" : ""], [a.owner]]), 7, "No accounts");
+  tbody("rowsCampaigns", j.campaigns.map((c) => [[c.name], [c.status, stClass(c.status)], [c.recipients], [c.sent], [c.failed, c.failed ? "bad" : ""], [c.uniqueOpens], [c.uniqueClicks], [when(c.startedAt)], [c.lastError, c.lastError ? "bad" : ""], [c.owner]]), 10, "No campaigns");
+  tbody("rowsScheduled", j.scheduled.map((x) => [[whenMs(x.scheduledEpochMillis)], [x.status, stClass(x.status)], [x.recipientCount + (x.firstRecipientDomain ? " (@" + x.firstRecipientDomain + ")" : "")], [x.attempts], [when(x.sentAt)], [x.lastError, x.lastError ? "bad" : ""], [x.owner]]), 7, "Nothing scheduled yet");
+  tbody("rowsDevices", j.devices.map((x) => [[x.name], [x.platform], [x.status, stClass(x.status)], [when(x.registeredAt)], [when(x.lastUsedAt)], [x.lastError, x.lastError ? "bad" : ""], [x.owner]]), 7, "No devices");
+}
+function renderDownloads(j) {
+  $("total").textContent = j.total_downloads;
+  $("days").textContent = j.days;
+  tbody("rows", j.per_day.map((d) => [[d.day], [d.downloads]]), 2, "No downloads yet");
+  fill("dlCountry", j.downloads_per_country || [], "country", "downloads");
+  const ao = j.app_opened || { total: 0, per_country: [], per_day: [] };
+  $("opened").textContent = ao.total;
+  fill("opCountry", ao.per_country, "country", "installs");
+  fill("opDay", ao.per_day, "day", "installs");
 }
 async function load(user) {
   $("err").textContent = "";
   try {
-    const token = await user.getIdToken(true);
-    const r = await fetch("/admin-api/downloads?days=30", { headers: { Authorization: "Bearer " + token }, cache: "no-store" });
-    const j = await r.json().catch(() => ({}));
-    if (r.status === 403) throw new Error("This Google account is not allowed.");
-    if (!r.ok || !j.success) throw new Error(j.error || "Request failed (" + r.status + ")");
-    $("total").textContent = j.total_downloads;
-    $("days").textContent = j.days;
-    $("rows").innerHTML = "";
-    if (!j.per_day.length) { $("rows").innerHTML = '<tr><td colspan="2" class="muted">No downloads yet</td></tr>'; }
-    for (const d of j.per_day) { const tr = document.createElement("tr"); const a = document.createElement("td"); a.textContent = d.day; const b = document.createElement("td"); b.textContent = d.downloads; tr.append(a, b); $("rows").append(tr); }
-    fill("dlCountry", j.downloads_per_country || [], "country", "downloads");
-    const ao = j.app_opened || { total: 0, per_country: [], per_day: [] };
-    $("opened").textContent = ao.total;
-    fill("opCountry", ao.per_country, "country", "installs");
-    fill("opDay", ao.per_day, "day", "installs");
+    const [ov, dl] = await Promise.allSettled([api(user, "/admin-api/overview"), api(user, "/admin-api/downloads?days=30")]);
+    if (ov.status === "rejected" && dl.status === "rejected") throw ov.reason;
+    if (ov.status === "fulfilled") renderOverview(ov.value); else $("ovErr").textContent = "Overview unavailable: " + ov.reason.message + " (is the backend update deployed?)";
+    if (dl.status === "fulfilled") renderDownloads(dl.value);
     $("who").textContent = "Signed in as " + user.email;
     show(true);
   } catch (e) {
     show(false); $("err").textContent = e.message; await signOut(auth);
   }
 }
+for (const b of document.querySelectorAll("button.tab")) b.onclick = () => {
+  for (const t of TABS) $("tab-" + t).hidden = t !== b.dataset.tab;
+  for (const x of document.querySelectorAll("button.tab")) x.className = "tab " + (x === b ? "on" : "alt");
+};
 onAuthStateChanged(auth, (u) => { if (u) load(u); else show(false); });
+$("emailForm").onsubmit = async (ev) => {
+  ev.preventDefault(); $("err").textContent = "";
+  try { await signInWithEmailAndPassword(auth, $("email").value.trim(), $("password").value); }
+  catch (e) { $("err").textContent = e.code === "auth/operation-not-allowed" ? "Email and password sign-in is not enabled in Firebase yet." : e.code === "auth/invalid-credential" || e.code === "auth/wrong-password" || e.code === "auth/user-not-found" ? "Wrong email or password." : e.message; }
+  $("password").value = "";
+};
 $("btnIn").onclick = async () => { $("err").textContent = ""; try { await signInWithPopup(auth, new GoogleAuthProvider()); } catch (e) { $("err").textContent = e.code === "auth/unauthorized-domain" ? "Sign-in is not enabled for this domain yet (add astraemail.com to Firebase authorized domains)." : e.message; } };
 $("btnOut").onclick = () => signOut(auth);
 $("btnRef").onclick = () => auth.currentUser && load(auth.currentUser);
