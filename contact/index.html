@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | AstraEmail</title>
+<meta name="description" content="Contact AstraEmail: send a message about the app, your account, sending problems, or a feature request. We usually reply within a few business days.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://astraemail.com/contact">
+<link rel="alternate" hreflang="en" href="https://astraemail.com/contact">
+<link rel="alternate" hreflang="ar" href="https://astraemail.com/ar/contact">
+<link rel="alternate" hreflang="x-default" href="https://astraemail.com/contact">
+<meta name="theme-color" content="#050a24">
+<meta property="og:title" content="Contact | AstraEmail">
+<meta property="og:description" content="Send a message about AstraEmail: the app, your account, sending problems, or a feature request.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://astraemail.com/contact">
+<style>*{box-sizing:border-box}body{margin:0;background:#050a24;background:linear-gradient(180deg,#050a24,#0d0a33);color:#F3F7FF;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;line-height:1.7}a{color:#5393FF}header{border-bottom:1px solid #243566;background:rgba(6,11,24,.8)}.wrap{max-width:780px;margin:0 auto;padding:0 20px}.nav{display:flex;justify-content:space-between;align-items:center;height:60px}.nav a{text-decoration:none}.brand{font-weight:700;font-size:19px;color:#F3F7FF}main{padding:32px 0 48px}h1{font-size:32px;margin:0 0 6px}h2{font-size:20px;margin:30px 0 8px}p,li{color:#B0C0E0}.meta{color:#7789B0;font-size:14px}footer{border-top:1px solid #243566;padding:24px 0;color:#7789B0;font-size:14px}footer a{margin-inline-end:16px}
+form{margin:22px 0 8px;display:grid;gap:14px}
+label{display:block;font-size:14px;font-weight:600;color:#F3F7FF;margin-bottom:6px}
+input,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #243566;background:#0B132B;color:#F3F7FF;font:inherit}
+textarea{min-height:150px;resize:vertical}
+button{justify-self:start;background:#2979FF;color:#fff;border:0;border-radius:10px;padding:12px 22px;font-weight:700;font-size:15px;cursor:pointer}
+button[disabled]{opacity:.6;cursor:default}
+.status{margin:4px 0 0;font-size:14px}.status.error{color:#FF8B8B}.status.ok{color:#5BE3B4}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="/">AstraEmail</a><a href="/">Back to site</a></div></header>
+<main class="wrap">
+<h1>Contact AstraEmail</h1>
+<p class="meta">Questions about the app, your account, or a campaign that is not sending the way it should.</p>
+
+<form id="contact-form" novalidate>
+  <div class="hp" aria-hidden="true"><label for="cf-website">Website</label><input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+  <div><label for="cf-name">Your name</label><input id="cf-name" name="name" type="text" maxlength="120" required autocomplete="name"></div>
+  <div><label for="cf-email">Your email</label><input id="cf-email" name="email" type="email" maxlength="200" required autocomplete="email"></div>
+  <div><label for="cf-subject">Subject (optional)</label><input id="cf-subject" name="subject" type="text" maxlength="160"></div>
+  <div><label for="cf-message">Message</label><textarea id="cf-message" name="message" maxlength="5000" required></textarea></div>
+  <button type="submit">Send message</button>
+  <p class="status" id="form-status" role="status" aria-live="polite"></p>
+</form>
+
+<h2>Before you write</h2>
+<ul>
+  <li>For a sending problem, tell us the mailbox address you send from (Gmail or your own domain) and roughly when it happened.</li>
+  <li>Never send us your password, an app password, or a card number.</li>
+  <li>Account deletion and data requests are handled from the app's settings screen.</li>
+</ul>
+</main>
+<footer><div class="wrap"><a href="/">Home</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms</a><a href="/contact">Contact</a><p class="meta">&copy; 2026 AstraEmail</p></div></footer>
+<script>
+(function () {
+  var form = document.getElementById('contact-form');
+  if (!form) return;
+  var status = document.getElementById('form-status');
+  var started = Date.now();
+  form.addEventListener('submit', async function (event) {
+    event.preventDefault();
+    var el = form.elements;
+    var button = form.querySelector('button[type=submit]');
+    if (!el.name.value.trim() || !el.email.value.trim() || el.message.value.trim().length < 10) {
+      status.className = 'status error';
+      status.textContent = 'Please add your name, a valid email, and a message of at least a few words.';
+      return;
+    }
+    status.className = 'status';
+    status.textContent = 'Sending...';
+    button.disabled = true;
+    try {
+      var response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          name: el.name.value, email: el.email.value, subject: el.subject.value,
+          message: el.message.value, website: el.website.value,
+          elapsed: Date.now() - started, page: location.href
+        })
+      });
+      var data = await response.json().catch(function () { return {}; });
+      if (response.ok && data.ok) {
+        status.className = 'status ok';
+        status.textContent = 'Thanks - your message is on its way. We usually reply within a few business days.';
+        form.reset();
+        started = Date.now();
+      } else {
+        status.className = 'status error';
+        status.textContent = data.error || 'Could not send right now. Please try again in a minute.';
+      }
+    } catch (error) {
+      status.className = 'status error';
+      status.textContent = 'Could not send right now. Please try again in a minute.';
+    } finally {
+      button.disabled = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>
