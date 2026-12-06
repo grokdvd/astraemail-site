@@ -1,0 +1,9 @@
+{
+  "name": "astraemail",
+  "pages_build_output_dir": ".",
+  "compatibility_date": "2026-12-05",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    { "binding": "GUARD", "database_name": "professionalfight-db", "database_id": "fa648eac-bef3-4dbe-87f1-4c12348e433e" }
+  ]
+}

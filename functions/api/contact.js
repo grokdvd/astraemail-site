@@ -1,8 +1,10 @@
 // POST /api/contact — contact form handler for this site.
-// Validates a small form, throttles by IP, and emails the message to the owner
-// through Resend with the visitor's address as Reply-To.
+// Validates a small form, throttles by IP, caps total volume per day, and emails
+// the message to the owner through Resend with the visitor's address as Reply-To.
 //
 // Env: RESEND_API_KEY (required), CONTACT_TO (default below), CONTACT_FROM.
+//      GUARD (optional D1 binding): shared daily counter across the owner's sites.
+//      Without GUARD the handler still works, but only the per-IP throttle applies.
 
 const SITE_NAME = 'AstraEmail';
 const DEFAULT_TO = 'nftgamal@gmail.com';
@@ -10,6 +12,11 @@ const DEFAULT_FROM = 'AstraEmail <noreply@astraemail.com>';
 const MAX = { name: 120, email: 200, subject: 160, message: 5000 };
 const MIN_FILL_MS = 2500;
 const RATE_WINDOW_S = 60;
+const MAX_BODY_BYTES = 16 * 1024;
+// Per-site and cross-site daily ceilings; both can be overridden per project with
+// the CONTACT_DAILY_CAP / CONTACT_GLOBAL_DAILY_CAP vars.
+const DAILY_CAP = 40;
+const GLOBAL_DAILY_CAP = 150;
 
 const JSON_HEADERS = {
   'content-type': 'application/json; charset=utf-8',
@@ -41,20 +48,101 @@ async function throttled(ip) {
   return false;
 }
 
+function utcDay(now = Date.now()) {
+  return new Date(now).toISOString().slice(0, 10);
+}
+
+// Read at most MAX_BODY_BYTES of the request body, streaming, so a huge payload
+// is never buffered in full.
+async function readBody(request) {
+  const declared = Number(request.headers.get('content-length') || 0);
+  if (declared && declared > MAX_BODY_BYTES) return { tooLarge: true };
+  if (!request.body) return { bytes: new Uint8Array(0) };
+  const reader = request.body.getReader();
+  const chunks = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > MAX_BODY_BYTES) {
+      try {
+        await reader.cancel();
+      } catch {}
+      return { tooLarge: true };
+    }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return { bytes };
+}
+
+async function parseForm(request, bytes, contentType) {
+  if (contentType.includes('application/json')) {
+    const parsed = JSON.parse(new TextDecoder().decode(bytes));
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  }
+  if (contentType.includes('application/x-www-form-urlencoded')) {
+    return Object.fromEntries(new URLSearchParams(new TextDecoder().decode(bytes)));
+  }
+  const form = await new Request(request.url, {
+    method: 'POST',
+    headers: { 'content-type': contentType },
+    body: bytes,
+  }).formData();
+  return Object.fromEntries(form.entries());
+}
+
+const GUARD_DDL =
+  'CREATE TABLE IF NOT EXISTS contact_guard (' +
+  'day TEXT NOT NULL, scope TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, ' +
+  'PRIMARY KEY (day, scope))';
+
+// Count one attempt against the shared daily budget and return the new count.
+// The increment happens before the send, so a burst can only under-send, never
+// overshoot the cap.
+async function bump(env, day, scope) {
+  const upsert =
+    'INSERT INTO contact_guard (day, scope, n) VALUES (?, ?, 1) ' +
+    'ON CONFLICT(day, scope) DO UPDATE SET n = n + 1';
+  const read = 'SELECT n FROM contact_guard WHERE day = ? AND scope = ?';
+  const run = async () => {
+    await env.GUARD.prepare(upsert).bind(day, scope).run();
+    const row = await env.GUARD.prepare(read).bind(day, scope).first();
+    return row ? Number(row.n) : null;
+  };
+  try {
+    return await run();
+  } catch (error) {
+    const text = String((error && error.message) || error || '');
+    if (/no such table/i.test(text)) {
+      await env.GUARD.exec(GUARD_DDL);
+      return await run();
+    }
+    throw error;
+  }
+}
+
 export async function onRequestOptions() {
   return new Response(null, { status: 204, headers: JSON_HEADERS });
 }
 
 export async function onRequestPost({ request, env }) {
   const contentType = request.headers.get('content-type') || '';
+
+  const body = await readBody(request);
+  if (body.tooLarge) {
+    return reply({ ok: false, error: 'That message is too long to send.' }, 413);
+  }
+
   let data = {};
   try {
-    if (contentType.includes('application/json')) {
-      data = (await request.json()) || {};
-    } else {
-      const form = await request.formData();
-      data = Object.fromEntries(form.entries());
-    }
+    data = await parseForm(request, body.bytes, contentType);
   } catch {
     return reply({ ok: false, error: 'Could not read the form.' }, 400);
   }
@@ -68,7 +156,7 @@ export async function onRequestPost({ request, env }) {
 
   const name = clean(data.name, MAX.name);
   const email = clean(data.email, MAX.email);
-  const subject = clean(data.subject, MAX.subject);
+  const subject = clean(data.subject, MAX.subject).replace(/[\r\n]+/g, ' ');
   const message = clean(data.message, MAX.message);
 
   if (!name || name.length < 2) return reply({ ok: false, error: 'Please add your name.' }, 422);
@@ -80,6 +168,30 @@ export async function onRequestPost({ request, env }) {
   const ip = request.headers.get('cf-connecting-ip') || '';
   if (await throttled(ip)) {
     return reply({ ok: false, error: 'Too many messages just now. Please try again in a minute.' }, 429);
+  }
+
+  // Hard daily cap, shared across the owner's sites through the GUARD database.
+  // If the guard is unavailable we fail open rather than block real messages.
+  if (env.GUARD) {
+    try {
+      const day = utcDay();
+      const siteCap = Number(env.CONTACT_DAILY_CAP) || DAILY_CAP;
+      const globalCap = Number(env.CONTACT_GLOBAL_DAILY_CAP) || GLOBAL_DAILY_CAP;
+      const siteCount = await bump(env, day, SITE_NAME);
+      const allCount = await bump(env, day, 'all');
+      if ((siteCount && siteCount > siteCap) || (allCount && allCount > globalCap)) {
+        console.warn('contact: daily cap reached', SITE_NAME, siteCount, allCount);
+        return reply(
+          {
+            ok: false,
+            error: 'The form is not accepting messages right now. Please email us directly.',
+          },
+          429
+        );
+      }
+    } catch (error) {
+      console.error('contact: guard unavailable', (error && error.message) || error);
+    }
   }
 
   const apiKey = env.RESEND_API_KEY;
