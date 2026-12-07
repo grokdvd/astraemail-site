@@ -13,10 +13,12 @@ const MAX = { name: 120, email: 200, subject: 160, message: 5000 };
 const MIN_FILL_MS = 2500;
 const RATE_WINDOW_S = 60;
 const MAX_BODY_BYTES = 16 * 1024;
-// Per-site and cross-site daily ceilings; both can be overridden per project with
-// the CONTACT_DAILY_CAP / CONTACT_GLOBAL_DAILY_CAP vars.
-const DAILY_CAP = 40;
-const GLOBAL_DAILY_CAP = 150;
+// Volume ceilings. The Resend account these forms send through is shared with the
+// AstraEmail signup codes, so the form budget stays well under the account quota.
+// Each can be overridden per project with the matching CONTACT_*_CAP var.
+const DAILY_CAP = 20; // per site, per UTC day
+const GLOBAL_DAILY_CAP = 50; // all sites, per UTC day
+const MONTHLY_CAP = 1500; // all sites, per UTC calendar month
 
 const JSON_HEADERS = {
   'content-type': 'application/json; charset=utf-8',
@@ -50,6 +52,10 @@ async function throttled(ip) {
 
 function utcDay(now = Date.now()) {
   return new Date(now).toISOString().slice(0, 10);
+}
+
+function utcMonth(now = Date.now()) {
+  return new Date(now).toISOString().slice(0, 7);
 }
 
 // Read at most MAX_BODY_BYTES of the request body, streaming, so a huge payload
@@ -174,13 +180,18 @@ export async function onRequestPost({ request, env }) {
   // If the guard is unavailable we fail open rather than block real messages.
   if (env.GUARD) {
     try {
-      const day = utcDay();
       const siteCap = Number(env.CONTACT_DAILY_CAP) || DAILY_CAP;
       const globalCap = Number(env.CONTACT_GLOBAL_DAILY_CAP) || GLOBAL_DAILY_CAP;
-      const siteCount = await bump(env, day, SITE_NAME);
-      const allCount = await bump(env, day, 'all');
-      if ((siteCount && siteCount > siteCap) || (allCount && allCount > globalCap)) {
-        console.warn('contact: daily cap reached', SITE_NAME, siteCount, allCount);
+      const monthCap = Number(env.CONTACT_MONTHLY_CAP) || MONTHLY_CAP;
+      const siteCount = await bump(env, utcDay(), SITE_NAME);
+      const allCount = await bump(env, utcDay(), 'all');
+      const monthCount = await bump(env, utcMonth(), 'month');
+      if (
+        (siteCount && siteCount > siteCap) ||
+        (allCount && allCount > globalCap) ||
+        (monthCount && monthCount > monthCap)
+      ) {
+        console.warn('contact: cap reached', SITE_NAME, siteCount, allCount, monthCount);
         return reply(
           {
             ok: false,
