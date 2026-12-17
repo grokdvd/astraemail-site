@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="AstraEmail | Email Campaigns with Open and Click Tracking for Android">
 <meta name="twitter:description" content="Send from your own domain or Gmail and see opens and clicks in real time.">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://astraemail.com/#org", "name": "AstraEmail", "url": "https://astraemail.com/"}, {"@type": "WebSite", "@id": "https://astraemail.com/#site", "url": "https://astraemail.com/", "name": "AstraEmail", "inLanguage": ["en", "ar"], "publisher": {"@id": "https://astraemail.com/#org"}}, {"@type": "SoftwareApplication", "name": "AstraEmail", "operatingSystem": "Android", "applicationCategory": "BusinessApplication", "description": "AstraEmail is an Android app for sending email campaigns from your own domain or Gmail, with real-time open and click tracking and instant phone alerts.", "url": "https://astraemail.com/", "inLanguage": "en", "publisher": {"@id": "https://astraemail.com/#org"}, "applicationSubCategory": "Email marketing", "downloadUrl": "https://api.astraemail.com/download", "featureList": ["Send from your own domain or Gmail", "Real-time open tracking", "Link click tracking", "Instant phone alerts", "Scheduled sending", "One-click unsubscribe"]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://astraemail.com/#org", "name": "AstraEmail", "url": "https://astraemail.com/"}, {"@type": "WebSite", "@id": "https://astraemail.com/#site", "url": "https://astraemail.com/", "name": "AstraEmail", "inLanguage": ["en", "ar"], "publisher": {"@id": "https://astraemail.com/#org"}}, {"@type": "SoftwareApplication", "name": "AstraEmail", "operatingSystem": "Android", "applicationCategory": "BusinessApplication", "description": "AstraEmail is an Android app for sending email campaigns from your own domain or Gmail, with real-time open and click tracking and instant phone alerts.", "url": "https://astraemail.com/", "inLanguage": "en", "publisher": {"@id": "https://astraemail.com/#org"}, "applicationSubCategory": "Email marketing", "downloadUrl": "/download", "featureList": ["Send from your own domain or Gmail", "Real-time open tracking", "Link click tracking", "Instant phone alerts", "Scheduled sending", "One-click unsubscribe"]}]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B132B'/%3E%3Crect x='14' y='19' width='36' height='26' rx='5' fill='%235b7cff'/%3E%3Cpath d='M16 23l16 12 16-12' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
 <style>
   :root {
@@ -270,7 +270,7 @@
     </nav>
     <div class="nav-r">
       <a class="lang" id="sw" href="/ar/" hreflang="ar" lang="ar">عربي</a>
-      <a class="btn btn-primary btn-sm dl" href="https://api.astraemail.com/download"><span class="en">Download</span></a>
+      <a class="btn btn-primary btn-sm dl" href="/download"><span class="en">Download</span></a>
     </div>
   </div>
 </header>
@@ -299,7 +299,7 @@
         <p class="gok"><span class="en">This warning is normal for any app installed outside Google Play. Screens vary a little between phones.</span></p>
       </div>
       <div class="cta">
-        <a class="btn btn-primary dl" href="https://api.astraemail.com/download"><svg><use href="#i-android"/></svg><span class="en">Download for Android</span></a>
+        <a class="btn btn-primary dl" href="/download"><svg><use href="#i-android"/></svg><span class="en">Download for Android</span></a>
         <a class="btn btn-ghost" href="#features"><span class="en">See features</span></a>
       </div>
       <ul class="checks"><li><span class="en">Open and click tracking</span></li><li><span class="en">Your own domain</span></li><li><span class="en">Arabic and English</span></li></ul>
@@ -437,7 +437,7 @@
     <div class="final">
       <h2><span class="en">Ready to see who is reading?</span></h2>
       <p class="sub" style="margin-inline:auto"><span class="en">Download AstraEmail for Android and send your first tracked campaign today.</span></p>
-      <div class="cta"><a class="btn btn-primary dl" href="https://api.astraemail.com/download"><svg><use href="#i-android"/></svg><span class="en">Download for Android</span></a></div>
+      <div class="cta"><a class="btn btn-primary dl" href="/download"><svg><use href="#i-android"/></svg><span class="en">Download for Android</span></a></div>
     </div>
   </div>
 </section>
@@ -452,7 +452,7 @@
     </div>
     <div>
       <p>© <span id="y">2026</span> AstraEmail. astraemail.com</p>
-      <p><a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms</a> · <a href="/contact">Contact</a></p>
+      <p><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/contact/">Contact</a></p>
       <p><span class="en">Android app. Coming soon to Google Play.</span></p>
     </div>
   </div>
@@ -467,7 +467,7 @@
     <h3><span class="en">Your download starts in <b id="dlsE">5</b> s</span></h3>
     <p><span class="en">AstraEmail for Android (APK).</span></p>
     <div class="dlm-act">
-      <a class="btn btn-primary btn-sm" id="dlnow" href="https://api.astraemail.com/download"><span class="en">Start now</span></a>
+      <a class="btn btn-primary btn-sm" id="dlnow" href="/download"><span class="en">Start now</span></a>
       <button class="dlm-x" id="dlx" type="button"><span class="en">Cancel</span></button>
     </div>
     <div class="dlm-hint"><span class="en">If your phone asks, allow installing from this source.</span></div>
@@ -484,7 +484,7 @@
   (function () {
     var m = document.getElementById("dlm"), n = document.getElementById("dln"), fg = document.getElementById("dlfg"),
         sE = document.getElementById("dlsE") || {}, sA = document.getElementById("dlsA") || {}, T = 5, left = T, timer = null, started = false;
-    var URL_DL = "https://api.astraemail.com/download";
+    var URL_DL = "/download";
     function go() { if (started) return; started = true; clearInterval(timer); location.href = URL_DL; setTimeout(close, 1500); }
     function close() { clearInterval(timer); m.classList.remove("open"); m.hidden = true; document.body.style.overflow = ""; }
     function tick() {

@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
 
+# The pages call these from JavaScript and Cloudflare rewrites mailto links here.
+# Neither is a page, so keep crawlers out of them.
+Disallow: /api/
+Disallow: /cdn-cgi/
+
 Sitemap: https://astraemail.com/sitemap.xml
