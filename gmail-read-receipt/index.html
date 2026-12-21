@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gmail Read Receipts: What Actually Works, and How to Know Your Email Was Opened</title>
+<meta name="description" content="Gmail read receipts exist only on Workspace, and only with the recipient's consent. What extensions do instead, what the recipient sees, and what to use on Android.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://astraemail.com/gmail-read-receipt/">
+<link rel="alternate" hreflang="en" href="https://astraemail.com/gmail-read-receipt/">
+<meta name="theme-color" content="#050a24">
+<meta property="og:title" content="Gmail Read Receipts: What Actually Works, and How to Know Your Email Was Opened">
+<meta property="og:description" content="Gmail read receipts exist only on Workspace, and only with the recipient's consent. What extensions do instead, what the recipient sees, and what to use on Android.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://astraemail.com/gmail-read-receipt/">
+<style>*{box-sizing:border-box}body{margin:0;background:#050a24;background:linear-gradient(180deg,#050a24,#0d0a33);color:#F3F7FF;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;line-height:1.7}a{color:#5393FF}header{border-bottom:1px solid #243566;background:rgba(6,11,24,.8)}.wrap{max-width:780px;margin:0 auto;padding:0 20px}.nav{display:flex;justify-content:space-between;align-items:center;height:60px}.nav a{text-decoration:none}.brand{font-weight:700;font-size:19px;color:#F3F7FF}main{padding:32px 0 48px}h1{font-size:32px;margin:0 0 6px;line-height:1.25}h2{font-size:20px;margin:30px 0 8px}h3{font-size:17px;margin:22px 0 6px}p,li{color:#B0C0E0}.meta{color:#7789B0;font-size:14px}footer{border-top:1px solid #243566;padding:24px 0;color:#7789B0;font-size:14px}footer a{margin-inline-end:16px}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}th,td{border:1px solid #243566;padding:8px 10px;text-align:start;vertical-align:top}th{background:#0d1733;color:#F3F7FF}.cta{margin:28px 0 0;padding:18px;border:1px solid #243566;border-radius:12px;background:#0b1densely}.cta{background:#0b1226}.cta a.btn{display:inline-block;margin-top:10px;padding:10px 18px;border-radius:8px;background:#2f6fe4;color:#fff;text-decoration:none;font-weight:600}.faq h3{margin-top:20px}</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="/">AstraEmail</a><a href="/ar/">العربية</a></div></header>
+<main class="wrap">
+<h1>Gmail read receipts</h1>
+
+<p class="meta">Updated December 21, 2026</p>
+<p>People search for Gmail read receipts because they want to know one thing: did the person open my email. The honest answer has three parts, and they are different for a work account, a personal account, and a tracker.</p>
+
+<h2>Google's own read receipts</h2>
+<p>Gmail has read receipts, but only on Google Workspace accounts, and only when the organisation allows them. Even then the recipient has to agree. You request a receipt from the compose window, they get a prompt, and if they decline, you never hear anything. On a free personal Gmail account there is no read receipt setting to switch on, because the feature does not exist there.</p>
+
+<h2>Why extensions are not the same thing</h2>
+<p>Most "Gmail read receipt" extensions do not ask Google for a receipt. They insert a tracking pixel into the message and count the image loading, which is the same mechanism every email tracker uses. That works, with the same three limits: images can be blocked, Apple Mail Privacy Protection can pre-load the pixel, and security scanners can open mail automatically.</p>
+
+<h2>What the recipient sees</h2>
+<p>Nothing in the message body. But the message is no longer plain: it contains a remote image, and if the sender tracks links, those links point at a redirect domain. A recipient who looks at the raw message can tell it was tracked. This is not hidden, and pretending otherwise is a bad idea, especially in a work context or in the EU and UK, where consent rules apply.</p>
+
+<h2>Getting read receipts on Android</h2>
+<p>If you need this on a phone rather than a browser, the options narrow quickly, because most Gmail trackers are Chrome extensions that only work in the desktop web interface. AstraEmail is an Android app: it sends through Gmail or your own domain and shows opens and clicks per recipient, with a notification when it happens, on the phone you already have with you.</p>
+
+<h2>Which number should you trust</h2>
+<p>An open is a hint, a click is a fact. If someone opens your message and does nothing, the pixel may be the only evidence you get, and Apple can fake it. If someone clicks, they were there. Judge a campaign by clicks and replies, and use opens to see the shape of interest, not as a scoreboard.</p>
+
+<h2>Questions people ask</h2>
+<div class="faq">
+<h3>Can I get a read receipt on personal Gmail?</h3>
+<p>Not from Google. The feature is Workspace only. Everything offered for personal Gmail is a tracking pixel under a different name.</p>
+<h3>Can the recipient block it?</h3>
+<p>Yes. Turning off remote images blocks every pixel-based tracker at once.</p>
+<h3>Is tracking legal?</h3>
+<p>In most places tracking is allowed for business email with a legitimate interest, but you must identify yourself, include a real unsubscribe link, and honour it. Consent rules differ by country, so check the rules where your recipients are.</p>
+<h3>Does it work with Google Workspace?</h3>
+<p>Yes, and it works alongside Google's own receipts, which cover only internal recipients who accept them.</p>
+</div>
+<div class="cta"><b>Try it on your phone</b><br>AstraEmail is an Android app. You send from Gmail or your own domain and see opens and clicks as they happen.<br><a class="btn" href="/download">Download AstraEmail</a></div>
+
+</main>
+<footer><div class="wrap"><a href="/">Home</a><a href="/email-tracking-app-android/">Email tracking</a><a href="/gmail-read-receipt/">Gmail read receipts</a><a href="/mailtrack-alternative/">Mailtrack alternatives</a><a href="/email-open-rate-accuracy/">Open rate accuracy</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><br>© 2026 AstraEmail</div></footer>
+</body>
+</html>
