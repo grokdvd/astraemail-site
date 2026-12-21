@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email Tracking App for Android: See Who Opened Your Email</title>
+<meta name="description" content="How email open and click tracking works on Android, what it can and cannot see, and how to set it up with Gmail or your own domain.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://astraemail.com/email-tracking-app-android/">
+<link rel="alternate" hreflang="en" href="https://astraemail.com/email-tracking-app-android/">
+<link rel="alternate" hreflang="ar" href="https://astraemail.com/ar/email-tracking-android/">
+<link rel="alternate" hreflang="x-default" href="https://astraemail.com/email-tracking-app-android/">
+<meta name="theme-color" content="#050a24">
+<meta property="og:title" content="Email Tracking App for Android: See Who Opened Your Email">
+<meta property="og:description" content="How email open and click tracking works on Android, what it can and cannot see, and how to set it up with Gmail or your own domain.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://astraemail.com/email-tracking-app-android/">
+<style>*{box-sizing:border-box}body{margin:0;background:#050a24;background:linear-gradient(180deg,#050a24,#0d0a33);color:#F3F7FF;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;line-height:1.7}a{color:#5393FF}header{border-bottom:1px solid #243566;background:rgba(6,11,24,.8)}.wrap{max-width:780px;margin:0 auto;padding:0 20px}.nav{display:flex;justify-content:space-between;align-items:center;height:60px}.nav a{text-decoration:none}.brand{font-weight:700;font-size:19px;color:#F3F7FF}main{padding:32px 0 48px}h1{font-size:32px;margin:0 0 6px;line-height:1.25}h2{font-size:20px;margin:30px 0 8px}h3{font-size:17px;margin:22px 0 6px}p,li{color:#B0C0E0}.meta{color:#7789B0;font-size:14px}footer{border-top:1px solid #243566;padding:24px 0;color:#7789B0;font-size:14px}footer a{margin-inline-end:16px}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}th,td{border:1px solid #243566;padding:8px 10px;text-align:start;vertical-align:top}th{background:#0d1733;color:#F3F7FF}.cta{margin:28px 0 0;padding:18px;border:1px solid #243566;border-radius:12px;background:#0b1densely}.cta{background:#0b1226}.cta a.btn{display:inline-block;margin-top:10px;padding:10px 18px;border-radius:8px;background:#2f6fe4;color:#fff;text-decoration:none;font-weight:600}.faq h3{margin-top:20px}</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="/">AstraEmail</a><a href="/ar/email-tracking-android/">العربية</a></div></header>
+<main class="wrap">
+<h1>Email tracking for Android</h1>
+
+<p class="meta">Updated December 21, 2026</p>
+<p>Email tracking on Android is simple in principle: a one-pixel image and a rewritten link tell you when a message is opened or clicked. What makes it useful or useless is what happens around that pixel, which is where most trackers stop being honest with you.</p>
+
+<h2>What a tracking app actually does</h2>
+<p>When you send through a tracker, two things change in the message. A tiny transparent image is added at the end, and every link is rewritten to pass through the tracker's server first. When the recipient opens the message, their mail app loads the image, and that request is counted as an open. When they tap a link, the redirect is counted as a click and then sends them on to the real address.</p>
+<p>That is the whole mechanism. Everything else is bookkeeping: who it was, when, on what device, and how many times.</p>
+
+<h2>What AstraEmail tracks</h2>
+<ul>
+<li><b>Opens:</b> per recipient, with a timestamp, not just a total.</li>
+<li><b>Clicks:</b> every tracked link, with the recipient who clicked it.</li>
+<li><b>Phone alerts:</b> a push notification the moment someone opens or clicks, instead of a report you have to remember to check.</li>
+<li><b>Campaigns:</b> contacts, templates with variables, and scheduled sends that go out from the server even when your phone is off.</li>
+</ul>
+
+<h2>Gmail, or your own domain</h2>
+<p>You can connect Gmail, where AstraEmail asks for one permission only: sending mail on your behalf. It does not read, list or delete your mailbox. Or you can connect any business mailbox over SMTP and send as <i>you@yourcompany.com</i>, which is what most people want for outreach, because the message comes from their own domain rather than a personal address.</p>
+
+<h2>What tracking cannot see</h2>
+<p>Three things limit every tracker, including this one, and any product that claims otherwise is guessing:</p>
+<ul>
+<li><b>Images turned off.</b> If the recipient's mail app blocks remote images, the pixel never loads and the open is never recorded.</li>
+<li><b>Apple Mail Privacy Protection.</b> Apple pre-loads images through its own servers, which can register an open whether or not the person read the message.</li>
+<li><b>Prefetch and security scanners.</b> Corporate mail servers and link checkers often load images and follow links automatically, which inflates numbers.</li>
+</ul>
+<p>AstraEmail filters the automatic prefetches it can identify, so a corporate scanner does not read as a person. It cannot undo Apple's behaviour, and it will not pretend an unopened message was read. Treat opens as a strong signal and clicks as a certainty.</p>
+
+<h2>Setting it up</h2>
+<ol>
+<li>Install AstraEmail on the Android phone and sign in.</li>
+<li>Connect Gmail, or enter your domain's SMTP settings.</li>
+<li>Write a message or pick a template, send it, and watch the first opens arrive.</li>
+</ol>
+
+<h2>Questions people ask</h2>
+<div class="faq">
+<h3>Does the recipient know the email is tracked?</h3>
+<p>They do not get a notification. But tracked mail contains an image and rewritten links, and a technical recipient can see both. Every campaign email AstraEmail sends also carries an unsubscribe link, which is a legal requirement in most places anyway.</p>
+<h3>Does it work if the recipient uses an iPhone?</h3>
+<p>Partly. iPhones record opens, but Apple's Mail Privacy Protection can register an open that did not happen. Clicks from an iPhone are reliable.</p>
+<h3>Does it work with Outlook?</h3>
+<p>The app sends through Gmail or SMTP, so the message arrives in any inbox, including Outlook. Tracking happens on the sending side, not the receiving side.</p>
+<h3>Is there an iPhone app?</h3>
+<p>Not today. AstraEmail is Android only, and you install it from this site while it is not yet on Google Play.</p>
+</div>
+<div class="cta"><b>Try it on your phone</b><br>AstraEmail is an Android app. You send from Gmail or your own domain and see opens and clicks as they happen.<br><a class="btn" href="/download">Download AstraEmail</a></div>
+
+</main>
+<footer><div class="wrap"><a href="/">Home</a><a href="/email-tracking-app-android/">Email tracking</a><a href="/gmail-read-receipt/">Gmail read receipts</a><a href="/mailtrack-alternative/">Mailtrack alternatives</a><a href="/email-open-rate-accuracy/">Open rate accuracy</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><br>© 2026 AstraEmail</div></footer>
+</body>
+</html>
