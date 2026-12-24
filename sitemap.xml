@@ -65,21 +65,27 @@
   </url>
   <url>
     <loc>https://astraemail.com/ar/email-tracking-android/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://astraemail.com/email-tracking-app-android/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://astraemail.com/ar/email-tracking-android/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://astraemail.com/email-tracking-app-android/"/>
   </url>
   <url>
     <loc>https://astraemail.com/gmail-read-receipt/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://astraemail.com/gmail-read-receipt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://astraemail.com/gmail-read-receipt/"/>
   </url>
   <url>
     <loc>https://astraemail.com/mailtrack-alternative/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://astraemail.com/mailtrack-alternative/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://astraemail.com/mailtrack-alternative/"/>
   </url>
   <url>
     <loc>https://astraemail.com/email-open-rate-accuracy/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://astraemail.com/email-open-rate-accuracy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://astraemail.com/email-open-rate-accuracy/"/>
   </url>
 </urlset>
